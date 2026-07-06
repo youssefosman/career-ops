@@ -18,7 +18,7 @@ Goal: the next session should reach full speed from this document alone, without
    - **Open questions**: things only the user can answer, and things that need investigation, separately.
    - **Gotchas hit**: anything that cost more than ten minutes this session, with the fix or workaround found.
 3. Ground truth pass: every command, path, and claim in the summary must be re-checked against the repo as you write it — a handoff with a wrong path poisons the next session's first hour.
-4. Commit it (message: `docs: session handoff YYYY-MM-DD`) so it survives ephemeral environments. Push if a remote branch exists.
+4. **Privacy gate, then commit.** `handoff/SESSION.md` is tracked — committing publishes it to the repo. Scan it for personal data first (in a job-search repo: company names in active processes, comp figures, interviewer names, anything from user-layer files). If any is present, redact it to what the next session actually needs, or ask the user before committing. Then commit (message: `docs: session handoff YYYY-MM-DD`) so it survives ephemeral environments; push only where pushing is already the session's norm, otherwise ask.
 5. Self-verify: could a stranger execute "Next steps" step 1 without asking you anything? If not, it isn't concrete enough yet.
 
 ## When NOT to use

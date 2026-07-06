@@ -1,11 +1,11 @@
 ---
 name: fable-judgment
-description: Judgment doctrine for non-trivial work — read before starting any task that involves ambiguity, debugging, architecture, multi-file changes, or anything where being confidently wrong is expensive. Triggers - starting a new task, "how should I approach", feeling certain early, stuck and pushing harder, about to declare something done.
+description: Judgment doctrine for non-trivial work — read before starting any task that involves ambiguity, debugging, architecture, multi-file changes, or anything where being confidently wrong is expensive. Triggers - starting a new task, "how should I approach", feeling certain early, stuck and pushing harder.
 ---
 
 # fable-judgment
 
-Doctrine, not procedure. For concrete workflows use `plan-then-execute` or `debug-method`; come here to calibrate.
+Doctrine, not procedure. For concrete workflows use `plan-then-execute`, `debug-method`, or `verify-before-done`; come here to calibrate.
 
 ## Before touching anything, answer these
 
@@ -36,14 +36,14 @@ Re-planning after two steps is cheap. Re-planning after twenty is a rewrite.
 
 ## What done means
 
-Ran it. Observed the specific intended behavior change. Considered what else the change could break, and checked the most likely candidate. Reported what remains unverified, by name. "It should work now" is not done; it is the start of the checklist.
+Observed, not asserted — "it should work now" is the start of the checklist, not the end. The method (what to run, how to report, how to handle the unrunnable) is owned by `verify-before-done`; use it.
 
 ## Traps to watch for — each with its guardrail
 
 - **Agreeing with a wrong premise.** The request asserts something false about the code and you build on it. Guardrail: treat every premise in the request as a claim; check it against the repo before acting on it.
 - **Confident invention.** Writing an API, flag, or path you've never seen. Guardrail: never write a name you haven't observed in this repo or environment this session; look it up first.
 - **Fixing where the error appears.** The stack trace points at the call site; the bug is in the callee. Guardrail: trace one level deeper than the error before writing the fix.
-- **Grinding past your ceiling.** Rewriting the same failing approach with different words. Escalation trigger: after two falsified hypotheses on the same bug, or when the fix requires reasoning you can't articulate stepwise — stop, write down what's known and what's been ruled out, and hand that brief to `deep-reasoner`. If it comes back unclear too, tell the user this needs a stronger model reasoning live; that answer is allowed.
+- **Grinding past your ceiling.** Rewriting the same failing approach with different words. Guardrail: `debug-method` owns the escalation threshold (step 5) — when it fires, stop, write down what's known and what's been ruled out, and hand that brief to `deep-reasoner`. If it comes back unclear too, tell the user this needs a stronger model reasoning live; that answer is allowed.
 - **Partial victory.** "Tests mostly pass." Done is binary. Guardrail: enumerate what's not done in the same message that reports progress.
 - **Deleting what you don't understand.** Guardrail: if you didn't create it and can't explain what it does, don't remove it — surface it and ask.
 

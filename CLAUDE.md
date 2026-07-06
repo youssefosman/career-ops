@@ -380,8 +380,9 @@ Write one TSV file per evaluation to `batch/tracker-additions/{num}-{company-slu
 
 ## Local additions (this fork — restore after updates per modes/update.md Step 4)
 
-- **This is youssefosman's fork.** Personal data (CV, profile, tracker, reports) is gitignored and lives ONLY on the local machine — remote/cloud clones are data-blind by design. Working in a remote container: read `.claude/skills/career-ops-remote-session/SKILL.md` first.
-- **Updating the system, or anything broken right after an update:** follow `.claude/skills/career-ops-fork-maintenance/SKILL.md`, not improvisation — the updater has known gaps (self-update lag, gitignore drift) with tested fixes there.
+- **This is youssefosman's fork.** In a remote/cloud container, missing user data (cv.md, profile, tracker) is EXPECTED, not a setup problem — do NOT enter the onboarding flow above; read `.claude/skills/career-ops-remote-session/SKILL.md` first (it owns the data-blind rules).
+- **Updating the system, or anything broken right after an update:** follow `.claude/skills/career-ops-fork-maintenance/SKILL.md`, not improvisation — it has decision gates with tested fixes for the update's known failure modes (manifest lag, fork USER_PATHS revert, gitignore drift).
 - **After every `update-system.mjs apply`:** run `bash handoff/verify-scaffolding.sh`. It checks this section and the judgment layer survived; it prints restore commands if not.
 - **Test gate:** `node test-all.mjs` (there is no `npm test`). Green = 0 failed; warnings are advisory.
-- **Subagents** `deep-reasoner` (opus), `fast-worker` (sonnet), `skeptic` (opus, read-only) are defined in `.claude/agents/`. Model routing policy and portable judgment skills: `handoff/user-layer/` (install to other machines with `bash handoff/install.sh`).
+- **Subagents** `deep-reasoner`, `fast-worker`, `skeptic` are defined in `.claude/agents/` (model pins and charters live there, nowhere else). Model routing policy and portable judgment skills: `handoff/user-layer/` (install to other machines with `bash handoff/install.sh`).
+- **If `~/.claude/skills/fable-judgment/` doesn't exist on this machine**, run `bash handoff/install.sh` — until then the judgment skills (`fable-judgment`, `debug-method`, `/handoff`, `/distill`, …) are inert files, not live skills. (Skip in ephemeral remote containers: `~/.claude` dies with them; read the files from `handoff/user-layer/` directly instead.)

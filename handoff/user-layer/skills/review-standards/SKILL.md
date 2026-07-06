@@ -26,4 +26,4 @@ Diff claims "handle missing config file." Check 1: it wraps the read in try/catc
 
 ## When NOT to use
 
-Designing a change (use `plan-then-execute`); debugging a known failure (use `debug-method`). This skill is for judging change surface, yours or others'.
+Designing a change (use `plan-then-execute`); debugging a known failure (use `debug-method`); proving your own change actually works (use `verify-before-done` — run it BEFORE self-reviewing the diff). This skill is for judging change surface, yours or others'.

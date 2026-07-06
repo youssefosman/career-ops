@@ -31,10 +31,11 @@ When a task exceeds what the current model can do reliably — deep architecture
 ## Model routing (post-Fable lineup, as of 2026-07-06)
 
 - **Main session: Opus** as orchestrator. Keep its context lean — subagents burn their own context and return only conclusions.
-- **Mechanical work** (boilerplate, bulk edits, tests, formatting, running suites): task the `fast-worker` agent (pinned Sonnet).
-- **Hard reasoning** (architecture, hard debugging, algorithms): task the `deep-reasoner` agent (pinned Opus) with a self-contained brief.
+- **Mechanical work** (boilerplate, bulk edits, tests, formatting, running suites): task the `fast-worker` agent.
+- **Hard reasoning** (architecture, hard debugging, algorithms): task the `deep-reasoner` agent with a self-contained brief.
 - **High-stakes decisions**: give `deep-reasoner` and Codex CLI (if `which codex` finds it — otherwise skip silently) the same brief in parallel, without showing either the other's answer; then synthesize. Independent agreement is evidence; independent disagreement is the finding.
-- **Before risky or hard-to-reverse changes**: run the plan or diff past the `skeptic` agent (pinned Opus, read-only). Its job is to find what's wrong, not to approve.
+- **Before risky or hard-to-reverse changes**: run the plan or diff past the `skeptic` agent (read-only). Its job is to find what's wrong, not to approve.
+- Model pins and full charters live in the agent files themselves — this section is policy, not a registry. When a project's own orchestration instructions name a different worker for a specific flow, the project instructions win.
 
 ## Doctrine
 

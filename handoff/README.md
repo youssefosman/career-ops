@@ -2,7 +2,7 @@
 
 Written 2026-07-06, the last day of Fable 5 access on this plan. This directory is the durable form of that model's judgment: standards, procedures, and project knowledge that future sessions (Opus 4.8 / Sonnet 5, any machine) inherit as files rather than as live reasoning.
 
-**Why it lives in the repo:** remote Claude Code sessions run in ephemeral containers where `~/.claude` is recreated from nothing each time. Anything not committed here does not survive. This path (`handoff/`) is also outside `update-system.mjs`'s SYSTEM_PATHS manifest, so career-ops updates can never overwrite it (verified against the v1.17.0 manifest).
+**Why it lives in the repo:** remote Claude Code sessions run in ephemeral containers where `~/.claude` is recreated from nothing each time. Anything not committed here does not survive. This path (`handoff/`) is outside `update-system.mjs`'s SYSTEM_PATHS manifest and listed in its USER_PATHS, so updates don't touch it — as long as upstream's manifest never claims `handoff/`. `verify-scaffolding.sh` re-checks that after every update.
 
 ## Layout
 
@@ -12,7 +12,7 @@ Written 2026-07-06, the last day of Fable 5 access on this plan. This directory 
 | `user-layer/skills/` | 6 portable judgment skills + `/handoff` + `/distill` | After install: on trigger, every project |
 | `../.claude/agents/` | `deep-reasoner` (opus), `fast-worker` (sonnet), `skeptic` (opus, read-only) | In-repo sessions automatically; other projects after install |
 | `install.sh` | Copies all of the above into `~/.claude` | Run once per machine |
-| `verify-scaffolding.sh` | Checks the whole layer is intact | After every career-ops update |
+| `verify-scaffolding.sh` | Checks the repo-side files exist and the CLAUDE.md section survived (existence, not content integrity) | After every career-ops update |
 | `SESSION.md` | Latest `/handoff` resume-cold state (created by the skill) | Read at session start when resuming work |
 
 ## Install on a new machine
@@ -21,7 +21,7 @@ Written 2026-07-06, the last day of Fable 5 access on this plan. This directory 
 bash handoff/install.sh
 ```
 
-Never clobbers: an existing differing file gets a `.new` sibling and a printed diff for deliberate merging. Re-run any time; it is idempotent.
+Never clobbers: an existing differing file gets a `.new` sibling and a printed diff for deliberate merging. Safe to re-run any time — no-op when nothing changed; unresolved conflicts keep exiting 2 (and rewriting their `.new`) until you merge them.
 
 ## Project-tier judgment
 

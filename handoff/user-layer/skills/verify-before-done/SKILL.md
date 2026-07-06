@@ -17,8 +17,8 @@ The rule: **run what can be run.** A claim about behavior that wasn't observed i
 
 ## Worked example
 
-Change: fixed a path bug in a PDF generator. Bad report: "Fixed the path handling, should work now." Good report: "Changed `join(dir, name)` to `fileURLToPath` handling in generate-pdf.mjs:42. Verified: `node generate-pdf.mjs examples/cv-example.md` exits 0 and writes `output/cv.pdf` (previously threw ENOENT). Full suite: 1231 passed. Unverified: behavior on Windows drive-letter paths — no Windows box here."
+Change: fixed a path bug in a PDF generator. Bad report: "Fixed the path handling, should work now." Good report: "Changed `join(dir, name)` to `fileURLToPath` handling in generate-pdf.mjs:42. Verified: `node generate-pdf.mjs output/cv.html output/cv.pdf` exits 0 and writes the PDF (previously threw ENOENT). Full suite: 0 failed. Unverified: behavior on Windows drive-letter paths — no Windows box here." Note the command was run with the script's real usage (`<input.html> <output.pdf>`) — a verification report citing a command that doesn't run is worse than none, so paste the command from your shell, never from memory.
 
 ## When NOT to use
 
-Nothing changed (pure Q&A) — nothing to verify. Everything else that touched a file goes through this, including "trivial" one-liners; one-liners with confident authors are where regressions live.
+Nothing changed (pure Q&A) — nothing to verify. Judging a diff's quality and structure rather than proving it works — that's `review-standards` (they compose: verify first, then review the diff). Everything else that touched a file goes through this, including "trivial" one-liners; one-liners with confident authors are where regressions live.

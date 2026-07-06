@@ -9,13 +9,13 @@ Remote sessions run in an isolated, ephemeral container: the repo is cloned fres
 
 ## 1. This clone has NO user data — by design, not by accident
 
-All personal files (`cv.md`, `config/profile.yml`, `modes/_profile.md`, `portals.yml`, `data/*`, `reports/*`) are gitignored; an upstream CI workflow (`.github/workflows/no-user-data.yml`) enforces that they never land in git. They exist only on the user's local machine.
+The standard personal files (`cv.md`, `config/profile.yml`, `modes/_profile.md`, `portals.yml`, the tracker/pipeline files under `data/`, `reports/*.md`) are gitignored — specific files, not whole directories — and an upstream CI workflow (`.github/workflows/no-user-data.yml`) blocks them at PR time. Note the real guarantee: gitignore is advisory and the PR gate doesn't see direct pushes — so check before committing anything personal. The files exist only on the user's local machine.
 
 Therefore, in a remote session: **do not** run onboarding to "fix" the missing files, **do not** generate CVs/cover letters/evaluations from memory of who the user is (the Source-of-Truth Boundary in CLAUDE.md forbids it — if the data isn't in an in-scope file or pasted into this conversation, it doesn't exist), and **do not** commit any personal data the user pastes (use it in-session; gitignore protects the standard paths, but check before committing anything new). Remote sessions are for system maintenance, code changes, and update work — that's the reason they're data-blind.
 
 ## 2. Playwright: the pinned browser isn't here — shim it, never download
 
-The proxy blocks `cdn.playwright.dev` (403 "host not permitted"), so `npx playwright install` can NEVER work here. A Chromium IS pre-installed at `$PLAYWRIGHT_BROWSERS_PATH` (`/opt/pw-browsers`), but usually an older build than the repo's pinned playwright expects, and with a different directory layout. Fix by shimming the expected version onto the installed one:
+The proxy blocks `cdn.playwright.dev` (403 "host not permitted", as of 2026-07-06 — re-verify via the provenance section), so `npx playwright install` fails here; don't retry downloads, shim instead. A Chromium IS pre-installed at `$PLAYWRIGHT_BROWSERS_PATH` (`/opt/pw-browsers`), but usually an older build than the repo's pinned playwright expects, and with a different directory layout. Fix by shimming the expected version onto the installed one:
 
 ```bash
 # 1. Find the build number playwright wants (run any playwright script and read

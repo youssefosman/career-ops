@@ -274,6 +274,11 @@ const USER_PATHS = [
   'plugins.local/',
   'plugins.lock',
   '.claude/settings.json',
+  // Fork-local (never touched by updates): Fable-handoff judgment layer.
+  // NOTE: `apply` overwrites this very file and drops this block —
+  // handoff/verify-scaffolding.sh detects that and prints the restore step.
+  'handoff/',
+  '.claude/agents/',
 ];
 
 function parseVersionFile(raw) {
