@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Verify the Fable-handoff scaffolding is intact — run after every
+# Verify the fork's judgment scaffolding is intact — run after every
 # `update-system.mjs apply` (updates rewrite CLAUDE.md and can drop the
 # local-additions section) and whenever something judgment-related seems missing.
+# Checks existence of the repo-side files + the CLAUDE.md section, not content.
+# The portable user tier lives in github.com/youssefosman/claude-scaffolding
+# and is NOT checked here (see handoff/README.md).
 # Exit 0 = intact; exit 1 = lists what is missing.
 set -u
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,16 +25,7 @@ for f in \
   .claude/agents/skeptic.md \
   .claude/skills/career-ops-fork-maintenance/SKILL.md \
   .claude/skills/career-ops-remote-session/SKILL.md \
-  handoff/install.sh \
-  handoff/user-layer/CLAUDE.md \
-  handoff/user-layer/skills/fable-judgment/SKILL.md \
-  handoff/user-layer/skills/plan-then-execute/SKILL.md \
-  handoff/user-layer/skills/verify-before-done/SKILL.md \
-  handoff/user-layer/skills/debug-method/SKILL.md \
-  handoff/user-layer/skills/review-standards/SKILL.md \
-  handoff/user-layer/skills/claude-md-gardening/SKILL.md \
-  handoff/user-layer/skills/handoff/SKILL.md \
-  handoff/user-layer/skills/distill/SKILL.md \
+  handoff/migrate-to-scaffolding.sh \
 ; do
   # ^ suffix: if the loss was committed, git log -1 returns the DELETION commit;
   # its parent is the last commit that still has the file.

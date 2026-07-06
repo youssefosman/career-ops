@@ -1,28 +1,29 @@
-# handoff/ — the Fable retirement layer
+# handoff/ — Fable retirement layer (project-tier remnant)
 
-Written 2026-07-06, the last day of Fable 5 access on this plan. This directory is the durable form of that model's judgment: standards, procedures, and project knowledge that future sessions (Opus 4.8 / Sonnet 5, any machine) inherit as files rather than as live reasoning.
+Written 2026-07-06, the last day of Fable 5 access on this plan.
 
-**Why it lives in the repo:** remote Claude Code sessions run in ephemeral containers where `~/.claude` is recreated from nothing each time. Anything not committed here does not survive. This path (`handoff/`) is outside `update-system.mjs`'s SYSTEM_PATHS manifest and listed in its USER_PATHS, so updates don't touch it — as long as upstream's manifest never claims `handoff/`. `verify-scaffolding.sh` re-checks that after every update.
+**The portable user-tier layer no longer lives here.** Its canonical home is the
+private repo **github.com/youssefosman/claude-scaffolding** (CLAUDE.md, the 8
+judgment/command skills, the 3 subagent definitions, `install.sh`). It was
+extracted from this branch at commit `0243285` — recoverable from git history
+if ever needed: `git show 0243285:handoff/user-layer/CLAUDE.md` etc.
+If the scaffolding repo is ever empty or lost, re-seed it with
+`bash handoff/migrate-to-scaffolding.sh` (reads from the pinned commit, works
+from any clone of this repo).
 
-## Layout
+## What still lives here (career-ops-specific)
 
 | Path | What | Loads |
 |------|------|-------|
-| `user-layer/CLAUDE.md` | User-tier working rules + model routing | After install: every prompt, every project |
-| `user-layer/skills/` | 6 portable judgment skills + `/handoff` + `/distill` | After install: on trigger, every project |
-| `../.claude/agents/` | `deep-reasoner` (opus), `fast-worker` (sonnet), `skeptic` (opus, read-only) | In-repo sessions automatically; other projects after install |
-| `install.sh` | Copies all of the above into `~/.claude` | Run once per machine |
-| `verify-scaffolding.sh` | Checks the repo-side files exist and the CLAUDE.md section survived (existence, not content integrity) | After every career-ops update |
-| `SESSION.md` | Latest `/handoff` resume-cold state (created by the skill) | Read at session start when resuming work |
+| `../.claude/agents/` | `deep-reasoner`, `fast-worker`, `skeptic` — kept in-repo so remote career-ops sessions get them without an install | Automatically, any session in this repo |
+| `../.claude/skills/career-ops-fork-maintenance/` | Update runbook with decision gates | On trigger |
+| `../.claude/skills/career-ops-remote-session/` | Ephemeral-container operations | On trigger |
+| `../CLAUDE.md` → `## Local additions` | Fork facts + pointers (the slot whose update-survival is legislated in `modes/update.md` Step 4) | Every prompt |
+| `verify-scaffolding.sh` | Post-update existence check for all of the above | Run after every update |
+| `migrate-to-scaffolding.sh` | One-shot re-seed of the scaffolding repo from git history | Only if that repo needs rebuilding |
+| `SESSION.md` | Latest `/handoff` resume-cold state (created by that skill) | Read when resuming work |
 
-## Install on a new machine
-
-```bash
-bash handoff/install.sh
-```
-
-Never clobbers: an existing differing file gets a `.new` sibling and a printed diff for deliberate merging. Safe to re-run any time — no-op when nothing changed; unresolved conflicts keep exiting 2 (and rewriting their `.new`) until you merge them.
-
-## Project-tier judgment
-
-Lives where this repo's harness auto-loads it, not here: the "Local additions" section at the bottom of `CLAUDE.md` (the slot after `@AGENTS.md`, whose survival across updates is legislated in `modes/update.md` Step 4), plus the two project skills in `.claude/skills/career-ops-fork-maintenance/` and `.claude/skills/career-ops-remote-session/`.
+The agents exist in both repos by deliberate distribution (same files, two
+mount points): claude-scaffolding is canonical for editing; this repo's copies
+serve remote sessions. If they drift, scaffolding wins — recopy into
+`.claude/agents/`.
